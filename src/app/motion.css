@@ -1,0 +1,131 @@
+/* All animation lives here. To switch it off, remove motion.css and <Motion /> from layout.js. */
+:root { --out: cubic-bezier(.16, 1, .3, 1); }
+
+/* 1. Opening: cinema bars open, the headline slides in, clips drop on the timeline */
+.hero { --s: 0; --mx: 0; --my: 0; }
+.hero::before, .hero::after { content: ""; position: absolute; z-index: 10; left: 0; right: 0; height: 50svh; background: var(--black); transform: scaleY(0); pointer-events: none; }
+.hero::before { top: 0; transform-origin: top; animation: bars 1s cubic-bezier(.8, 0, .15, 1) backwards; }
+.hero::after { top: 50svh; transform-origin: bottom; animation: bars 1s cubic-bezier(.8, 0, .15, 1) backwards; }
+@keyframes bars { from { transform: none; } }
+
+h1 span { animation: line 1s var(--out) .45s backwards; }
+h1 span:nth-child(2) { animation-delay: .55s; }
+h1 span:nth-child(3) { animation-delay: .65s; }
+@keyframes line { from { clip-path: inset(0 0 100% 0); transform: translateY(70%); } to { clip-path: inset(-10%); } }
+.portrait { animation: enter 1.2s var(--out) .5s backwards; }
+@keyframes enter { from { opacity: 0; transform: translateY(14%) scale(1.06); } }
+.lead { animation: fade .9s var(--out) .95s backwards; }
+@keyframes fade { from { opacity: 0; transform: translateY(24px); } }
+.clips a { animation: drop .6s var(--out) backwards; }
+.clips a:nth-child(1) { animation-delay: .9s; }
+.clips a:nth-child(2) { animation-delay: .97s; }
+.clips a:nth-child(3) { animation-delay: 1.04s; }
+.clips a:nth-child(4) { animation-delay: 1.11s; }
+.clips a:nth-child(5) { animation-delay: 1.18s; }
+.clips a:nth-child(6) { animation-delay: 1.25s; }
+.clips a:nth-child(7) { animation-delay: 1.32s; }
+@keyframes drop { from { opacity: 0; transform: translateY(-120%); } }
+
+/* 2. Hero depth: the photo follows the mouse, the headline splits on scroll */
+@media (orientation: landscape) {
+  .portrait { translate: calc(var(--mx) * -34px) calc(var(--my) * -14px + var(--s) * 60px); scale: calc(1 + var(--s) * .08); transform-origin: bottom; transition: translate .5s var(--out); }
+  h1 span { translate: calc(var(--mx) * 16px + var(--s) * -14vw) 0; transition: translate .5s var(--out); }
+  h1 span:nth-child(2) { translate: calc(var(--mx) * 16px + var(--s) * 9vw) 0; }
+  h1 span:nth-child(3) { translate: calc(var(--mx) * 28px + var(--s) * -22vw) 0; }
+}
+
+/* 3. Scroll reveals */
+.word { display: inline-block; overflow: clip; padding-block: .06em; margin-block: -.06em; vertical-align: top; }
+.word > span { display: inline-block; }
+.motion .word > span { transform: translateY(115%); transition: transform .9s var(--out) calc(var(--i) * 55ms); }
+.motion .in .word > span, .motion .in.word > span { transform: none; }
+
+.motion :is(.intro, .questions div, .pair p, .steps li, .tools, .faq details, .links li, .brands li) { opacity: 0; transform: translateY(36px); transition: opacity .8s var(--out) calc(var(--i) * 70ms), transform .8s var(--out) calc(var(--i) * 70ms); }
+.motion :is(.intro, .questions div, .pair p, .steps li, .tools, .faq details, .links li, .brands li).in { opacity: 1; transform: none; }
+
+.motion .track-row > li { clip-path: inset(100% 0 0 0); transform: translateY(50px); transition: clip-path .9s var(--out) calc(var(--i) * 80ms), transform .9s var(--out) calc(var(--i) * 80ms); }
+.motion .track.in .track-row > li { clip-path: inset(-20px); transform: none; }
+
+.arc li { position: relative; z-index: 0; }
+.motion .arc li { clip-path: inset(0 100% 0 0); transition: clip-path .7s cubic-bezier(.7, 0, .2, 1); }
+.motion .arc.in li { clip-path: inset(0); }
+.motion .arc.in li:nth-child(2) { transition-delay: .35s; }
+.motion .arc.in li:nth-child(3) { transition-delay: .7s; }
+.motion .arc.in li:nth-child(4) { transition-delay: 1.05s; }
+.motion .arc.in li:nth-child(5) { transition-delay: 1.4s; }
+
+.steps h3 { transition: color .3s, translate .5s var(--out); }
+.steps li::before { transition: scale .5s var(--out); transform-origin: left bottom; }
+.motion .steps .now h3 { color: var(--hot); translate: 14px 0; }
+.motion .steps .now::before { scale: 1.25; }
+
+.motion .brief { clip-path: inset(0 7% 0 7%); transition: clip-path 1.1s var(--out); }
+.motion .brief.in { clip-path: inset(0); }
+
+/* 4. Hover */
+@media (hover: hover) {
+  .card { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s var(--out); }
+  .track-row > li:hover { position: relative; z-index: 1; }
+  .btn.dark { background: linear-gradient(#fff, #fff) bottom / 100% 0 no-repeat var(--black); transition: background-size .35s var(--out), color .2s; }
+  .btn.dark:hover { background: linear-gradient(#fff, #fff) bottom / 100% 100% no-repeat var(--black); }
+  .btn.line, .btn.ghost { background: linear-gradient(var(--black), var(--black)) bottom / 100% 0 no-repeat; transition: background-size .35s var(--out), color .2s; }
+  .btn.line:hover, .btn.ghost:hover { background: linear-gradient(var(--black), var(--black)) bottom / 100% 100% no-repeat; }
+  .links a { transition: padding .35s var(--out); }
+  .links a:hover { padding-left: 14px; }
+}
+.btn:active { scale: .97; }
+
+/* FAQ opens smoothly in browsers that support it */
+.faq { interpolate-size: allow-keywords; }
+.faq details::details-content { height: 0; overflow: clip; transition: height .4s var(--out), content-visibility .4s allow-discrete; }
+.faq details[open]::details-content { height: auto; }
+
+/* 5. The card drawings: each one plays its own small loop */
+.card svg [class] { transform-box: fill-box; transform-origin: center; animation-duration: 1.4s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; }
+.motion .track:not(.live) .card svg [class] { animation-play-state: paused; }
+.card svg .late { animation-delay: -1.4s; }
+.card svg .beat { animation-name: beat; animation-duration: .45s; }
+.card svg .beat:nth-child(even) { animation-delay: -.3s; }
+.card svg .beat:nth-child(3n) { animation-delay: -.6s; }
+.card svg .bob { animation-name: bob; }
+.card svg .talk { animation-name: talk; animation-duration: .7s; transform-origin: 50% 100%; }
+.card svg .talk.late { animation-delay: -.7s; }
+.card svg .tip { animation-name: tip; transform-origin: 50% 100%; }
+.card svg .sway { animation-name: sway; animation-duration: 2.4s; transform-origin: 50% 0; }
+.card svg .glow { animation-name: glow; animation-duration: 2.2s; }
+.card svg .blink { animation: blink 1.2s steps(1) infinite; }
+.card svg .hop { animation-name: hop; animation-duration: .6s; animation-timing-function: cubic-bezier(.2, .6, .4, 1); transform-origin: 50% 100%; }
+.card svg .twinkle { animation-name: twinkle; animation-duration: .9s; }
+.card svg .twinkle:nth-child(odd) { animation-delay: -.7s; }
+.card svg .drive { animation: drive 1.6s steps(8) infinite alternate; }
+.card svg .squash { animation: squash 1s steps(5) infinite alternate; transform-origin: 50% 100%; }
+.card svg .fly { animation-name: fly; animation-duration: 1s; }
+.card svg .flame { animation-name: flame; animation-duration: .16s; transform-origin: 50% 0; }
+.card svg .pulse { animation-name: pulse; animation-duration: .6s; }
+.card svg .sun { animation-name: sun; animation-duration: 4s; }
+.card svg .walk { animation: walk 7s linear infinite; }
+.card svg .run { animation: run 4s linear infinite; transform-origin: 0 50%; }
+.card svg .dot { animation: dot 4s linear infinite; }
+.card svg .heart { animation: heart 1.8s ease-out infinite; }
+@keyframes bob { from { transform: translateY(-2px); } to { transform: translateY(3px); } }
+@keyframes talk { from { transform: rotate(-4deg); } to { transform: rotate(5deg) translateY(-1px); } }
+@keyframes tip { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+@keyframes sway { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes glow { from { opacity: .35; } to { opacity: 1; } }
+@keyframes blink { 50% { opacity: .15; } }
+@keyframes hop { from { transform: scale(1.1, .9); } 25% { transform: none; } to { transform: translateY(-16px) scale(.96, 1.05); } }
+@keyframes twinkle { from { transform: scale(.4); opacity: .4; } to { transform: scale(1.25); } }
+@keyframes drive { from { transform: translateX(-16px); } to { transform: translateX(18px) rotate(-3deg); } }
+@keyframes squash { from { transform: scale(1.06, .93); } to { transform: scale(.95, 1.06) rotate(3deg); } }
+@keyframes fly { from { transform: translateY(5px) rotate(-3deg); } to { transform: translateY(-9px) rotate(3deg); } }
+@keyframes flame { from { transform: scaleY(.6); } to { transform: scaleY(1.35); } }
+@keyframes pulse { from { transform: scale(.85); } to { transform: scale(1.35); } }
+@keyframes sun { from { transform: translateY(14px); } to { transform: translateY(-10px); } }
+@keyframes walk { from { transform: translateX(-34px); } to { transform: translateX(70px); } }
+@keyframes run { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes dot { from { transform: translateX(-44px); } to { transform: translateX(30px); } }
+@keyframes heart { from { transform: translateY(14px) scale(.4); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(-34px) scale(1.1); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait, h1 span { translate: none !important; scale: none !important; }
+}

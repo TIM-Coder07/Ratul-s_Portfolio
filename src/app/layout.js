@@ -1,6 +1,8 @@
 import "@fontsource/league-gothic";
 import "@fontsource-variable/instrument-sans";
 import "./globals.css";
+import "./motion.css";
+import Motion from "@/Component/Motion";
 import Timeline from "@/Component/Timeline";
 
 export const metadata = {
@@ -14,6 +16,7 @@ export default function RootLayout({ children }) {
       <body>
         {children}
         <Timeline />
+        <Motion />
       </body>
     </html>
   );
