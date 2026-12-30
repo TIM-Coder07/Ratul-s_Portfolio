@@ -7,12 +7,15 @@ export const contact = {
     encodeURIComponent("Hi Ashikur, here is my brief.\n\nProduct:\nAudience:\nOffer:\nWebsite:\nAds I like:"),
 };
 
+// Add a brand: copy a line, change the name and link.
+// Add its logo: put the file in public/logos, named like the brand in small letters with dashes.
+// "Liquid London" is liquid-london.svg (or .png, .webp). It shows by itself. No file, then the name shows.
 export const brands = [
-  ["Liquid London", "https://liquid.london/"],
-  ["Primal Queen", "https://primalqueen.com/"],
-  ["Hollow Socks", "https://hollowsocks.com/"],
-  ["Purely Nutrient", "https://purelynutrient.com/"],
-  ["MTRX Media", "https://mtrxmedia.com/", "Agency"],
+  { name: "Liquid London", href: "https://liquid.london/" },
+  { name: "Primal Queen", href: "https://primalqueen.com/" },
+  { name: "Hollow Socks", href: "https://hollowsocks.com/" },
+  { name: "Purely Nutrient", href: "https://purelynutrient.com/" },
+  { name: "MTRX Media", href: "https://mtrxmedia.com/", note: "Agency" },
 ];
 
 // To add a real video: put drama.mp4 in public/videos and set video: "/videos/drama.mp4".

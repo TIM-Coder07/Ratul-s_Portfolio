@@ -1,5 +1,4 @@
-import "@fontsource/league-gothic";
-import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
 import "./motion.css";
 import Motion from "@/Component/Motion";
