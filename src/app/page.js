@@ -5,6 +5,9 @@ import Formats from "@/Component/Formats";
 import CopyEmail from "@/Component/CopyEmail";
 import { arc, contact, faq, questions, steps, tools } from "@/data/site";
 
+import Motion from "@/Component/Motion";
+import Timeline from "@/Component/Timeline";
+
 const outside = { target: "_blank", rel: "noreferrer" };
 
 export default function Home() {
@@ -100,6 +103,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <Timeline />
+      <Motion />
     </main>
   );
 }

@@ -1,8 +1,7 @@
 import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
 import "./motion.css";
-import Motion from "@/Component/Motion";
-import Timeline from "@/Component/Timeline";
+import "./scroll.css";
 
 export const metadata = {
   title: "Ashikur Rahman | AI ad creator and strategist",
@@ -12,11 +11,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>
-        {children}
-        <Timeline />
-        <Motion />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

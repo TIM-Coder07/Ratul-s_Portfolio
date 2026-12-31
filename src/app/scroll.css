@@ -1,0 +1,62 @@
+/* Scroll animation. Everything here follows the scroll, forward and back.
+   Older browsers and people with "reduce motion" on simply see the normal page. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+
+    /* 1. Panels: the content sinks and fades while the next panel slides over it */
+    .brands, .formats, .story, .process, .about, .faq { overflow: clip; view-timeline-name: --panel; }
+    :is(.brands, .formats, .story, .process, .about, .faq) > .wrap {
+      animation-name: sink; animation-timing-function: linear; animation-fill-mode: both;
+      animation-timeline: --panel; animation-range: exit 45% exit 100%;
+    }
+    @keyframes sink { to { translate: 0 26vh; opacity: .15; } }
+
+    /* 2. Format rows: glide in from the side at different speeds */
+    @media (min-width: 601px) {
+      .track-row {
+        --from: 16vw;
+        animation-name: glide; animation-timing-function: ease-out; animation-fill-mode: both;
+        animation-timeline: view(); animation-range: entry 0% cover 45%;
+      }
+      .track:nth-of-type(even) .track-row { --from: 32vw; }
+    }
+    @keyframes glide { from { translate: var(--from) 0; } }
+
+    /* 3. The four questions: rise one after another and straighten up */
+    .questions div {
+      animation-name: rise-in; animation-timing-function: ease-out; animation-fill-mode: both;
+      animation-timeline: view(); animation-range: entry 0% cover 42%;
+    }
+    .questions div:nth-child(1) { --drop: 40px; --tilt: -3deg; }
+    .questions div:nth-child(2) { --drop: 110px; --tilt: 2deg; }
+    .questions div:nth-child(3) { --drop: 180px; --tilt: -2deg; }
+    .questions div:nth-child(4) { --drop: 250px; --tilt: 4deg; }
+    @keyframes rise-in { from { translate: 0 var(--drop); rotate: var(--tilt); } }
+
+    /* 4. Paragraphs: the text fills with colour as you read down */
+    .pair p, .about .intro {
+      color: transparent; background-image: linear-gradient(var(--fg) 45%, color-mix(in srgb, var(--fg) 28%, transparent) 55%);
+      background-size: 100% 240%; -webkit-background-clip: text; background-clip: text;
+      animation-name: read; animation-timing-function: linear; animation-fill-mode: both;
+      animation-timeline: view(); animation-range: entry 60% cover 52%;
+    }
+    @keyframes read { from { background-position: 0 100%; } to { background-position: 0 0; } }
+
+    /* 5. Steps: a gold line draws across the top of each step */
+    .steps li { position: relative; view-timeline-name: --step; }
+    .steps li::after {
+      content: ""; position: absolute; top: -2px; left: 0; width: 100%; height: 3px; background: var(--hot); transform-origin: left;
+      animation-name: draw; animation-timing-function: linear; animation-fill-mode: both;
+      animation-timeline: --step; animation-range: entry 80% cover 55%;
+    }
+    @keyframes draw { from { scale: 0 1; } }
+
+    /* 6. Last headline: grows as it arrives */
+    .brief h2 {
+      transform-origin: left bottom;
+      animation-name: grow; animation-timing-function: ease-out; animation-fill-mode: both;
+      animation-timeline: view(); animation-range: entry 0% cover 26%;
+    }
+    @keyframes grow { from { scale: .55; } }
+  }
+}
